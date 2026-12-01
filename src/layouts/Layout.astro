@@ -1,0 +1,267 @@
+---
+// Layout.astro
+import '../styles/global.css';
+import { SITE } from '../consts';
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={Astro.props.description || SITE.DESCRIPTION} />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={Astro.props.canonicalUrl || SITE.CANONICAL_URL} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+
+    <!-- DNS prefetch and preconnect -->
+    <link rel="dns-prefetch" href="//www.google-analytics.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+
+    <!-- Base title with fallback -->
+    <title>{Astro.props.title ? `${Astro.props.title} | ${SITE.TITLE}` : SITE.TITLE}</title>
+
+    <!-- SEO and Performance Tags -->
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="msapplication-TileColor" content="#ffffff" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={Astro.props.ogType || SITE.TYPE} />
+    <meta property="og:url" content={Astro.props.canonicalUrl || SITE.CANONICAL_URL} />
+    <meta property="og:title" content={Astro.props.ogTitle || Astro.props.title || SITE.TITLE} />
+    <meta property="og:description" content={Astro.props.ogDescription || Astro.props.description || SITE.DESCRIPTION} />
+    <meta property="og:image" content={Astro.props.ogImage || SITE.IMAGE} />
+    <meta property="og:locale" content={SITE.LOCALE} />
+    <meta property="og:site_name" content={SITE.TITLE} />
+    <meta property="article:author" content={SITE.AUTHOR} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={Astro.props.canonicalUrl || SITE.CANONICAL_URL} />
+    <meta property="twitter:title" content={Astro.props.twitterTitle || Astro.props.title || SITE.TITLE} />
+    <meta property="twitter:description" content={Astro.props.twitterDescription || Astro.props.description || SITE.DESCRIPTION} />
+    <meta property="twitter:image" content={Astro.props.twitterImage || SITE.IMAGE} />
+    <meta name="twitter:creator" content={SITE.TWITTER_HANDLE} />
+
+    <!-- Structured Data (JSON-LD) for AI indexing -->
+    <script type="application/ld+json" suppressHydrationWarning>
+      {JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": SITE.TITLE,
+        "description": SITE.DESCRIPTION,
+        "url": SITE.URL,
+        "author": {
+          "@type": "Person",
+          "name": SITE.AUTHOR,
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": SITE.AUTHOR,
+          "url": SITE.URL
+        },
+        "sameAs": [
+          SITE.URL
+        ],
+        "image": SITE.IMAGE,
+        "logo": {
+          "@type": "ImageObject",
+          "url": "/images/profile-icon.svg"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": Astro.props.canonicalUrl || SITE.CANONICAL_URL
+        }
+      })}
+    </script>
+  </head>
+  <body class="bg-white text-gray-800 min-h-screen flex flex-col font-sans">
+    <a href="#main-content" class="absolute top-[-40px] left-6 bg-black text-white p-2 rounded z-50 transition-transform focus:top-6">
+      Перейти к основному содержимому
+    </a>
+
+    <header role="banner" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-6 shadow-lg">
+      <div class="container mx-auto flex items-center justify-center gap-4 px-4">
+        <div class="flex flex-col items-center text-center gap-2">
+          <div class="flex items-center gap-4 w-full justify-center">
+            <img src="/images/profile-icon.svg" alt="Логотип jura12" class="w-12 h-12 rounded-full" role="img" />
+            <h1 class="text-3xl font-bold">
+              <a href="/" aria-label="Главная страница блога jura12" class="hover:underline">Личный блог jura12.</a>
+            </h1>
+          </div>
+          <blockquote class="italic text-yellow-300 mt-1" aria-label="Девиз: Дело со скоростью мысли">
+            Дело со скоростью мысли.
+          </blockquote>
+        </div>
+      </div>
+    </header>
+
+    <nav role="navigation" aria-label="Основная навигация" class="bg-gray-800 py-3 shadow-md">
+      <ul class="container mx-auto flex flex-wrap justify-center gap-2 px-4">
+        <li>
+          <a
+            href="/news"
+            aria-label="Раздел: Новости"
+            class="text-white px-4 py-2.5 rounded transition-all duration-300 hover:bg-gray-700 hover:translate-y-[-2px] hover:shadow-lg font-medium block"
+          >
+            Новости
+          </a>
+        </li>
+        <li>
+          <a
+            href="/about"
+            aria-label="Страница: Обо мне"
+            class="text-white px-4 py-2.5 rounded transition-all duration-300 hover:bg-gray-700 hover:translate-y-[-2px] hover:shadow-lg font-medium block"
+          >
+            Обо мне
+          </a>
+        </li>
+        <li>
+          <a
+            href="/reviews"
+            aria-label="Страница: Отзывы"
+            class="text-white px-4 py-2.5 rounded transition-all duration-300 hover:bg-gray-700 hover:translate-y-[-2px] hover:shadow-lg font-medium block"
+          >
+            Отзывы
+          </a>
+        </li>
+        <li>
+          <a
+            href="/links"
+            aria-label="Страница: Полезные ссылки"
+            class="text-white px-4 py-2.5 rounded transition-all duration-300 hover:bg-gray-700 hover:translate-y-[-2px] hover:shadow-lg font-medium block"
+          >
+            Ссылки
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="main-content" role="main" class="flex-1 container mx-auto p-4 max-w-5xl my-4 bg-white rounded-lg shadow-md">
+      <slot />
+    </main>
+
+    <footer role="contentinfo" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white text-center py-6 mt-auto">
+      <p class="text-yellow-300">05.2026 год</p>
+    </footer>
+
+    <!-- Script for copy button functionality -->
+    <script is:inline type="module">
+      {`(() => {
+        // Function to copy code to clipboard
+        function copyCode(button) {
+          // The button is inside a container, and the pre element is the second child
+          const container = button.parentElement;
+
+          // Find the pre element which should be the next sibling or among the children
+          // In our case, the pre element is the second child of the container (after the button)
+          const preElement = container.children[1];
+
+          if (!preElement || preElement.tagName !== 'PRE') {
+            console.error('Could not find pre element for copy button');
+            return;
+          }
+
+          const codeElement = preElement.querySelector('code');
+
+          if (!codeElement) {
+            console.error('Could not find code element within pre element');
+            return;
+          }
+
+          // Extract the text content from the code element
+          const code = codeElement.innerText;
+
+          // Use the Clipboard API to copy the text
+          navigator.clipboard.writeText(code).then(() => {
+            // Show success indicator
+            showCopySuccess(button);
+          }).catch(err => {
+            console.error('Failed to copy code: ', err);
+            // Fallback to older method if Clipboard API fails
+            fallbackCopyTextToClipboard(code, button);
+          });
+        }
+
+        // Fallback function for older browsers
+        function fallbackCopyTextToClipboard(text, button) {
+          const textArea = document.createElement("textarea");
+          textArea.value = text;
+
+          // Avoid scrolling to bottom
+          textArea.style.top = "0";
+          textArea.style.left = "0";
+          textArea.style.position = "fixed";
+          textArea.style.opacity = "0";
+
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+
+          try {
+            const successful = document.execCommand('copy');
+            if (successful) {
+              showCopySuccess(button);
+            } else {
+              console.error('Fallback: Copy command was unsuccessful');
+            }
+          } catch (err) {
+            console.error('Fallback: Could not copy text: ', err);
+          }
+
+          document.body.removeChild(textArea);
+        }
+
+        // Show success indicator
+        function showCopySuccess(button) {
+          // Temporarily hide the copy button
+          const originalDisplay = button.style.display;
+          button.style.display = 'none';
+
+          // Create and show success element
+          const successEl = document.createElement('div');
+          successEl.className = 'copy-success';
+          successEl.textContent = 'Скопировано!';
+          successEl.style.display = 'block';
+
+          // Position the success element where the button was
+          const rect = button.getBoundingClientRect();
+          successEl.style.top = button.offsetTop + 'px';
+          successEl.style.right = button.offsetLeft + 'px';
+
+          // Add to DOM
+          const container = button.parentElement;
+          container.appendChild(successEl);
+
+          // Add show class for animation
+          setTimeout(() => {
+            successEl.classList.add('show');
+          }, 10);
+
+          // Remove success indicator after delay and restore button
+          setTimeout(() => {
+            successEl.remove();
+            button.style.display = originalDisplay;
+          }, 2000);
+        }
+
+        // Also add event delegation in case buttons are added dynamically
+        document.addEventListener('click', function(e) {
+          if (e.target.closest('.copy-button')) {
+            e.preventDefault();
+            copyCode(e.target.closest('.copy-button'));
+          }
+        });
+      })();`}
+    </script>
+  </body>
+</html>

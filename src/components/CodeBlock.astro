@@ -1,0 +1,71 @@
+---
+// src/components/CodeBlock.astro
+export interface Props {
+  code: string;
+  language?: string;
+  filename?: string;
+}
+
+const { code, language = '', filename } = Astro.props;
+---
+
+<div class="code-block-container relative group">
+  {filename && <div class="filename text-xs font-mono bg-gray-200 text-gray-700 px-3 py-1 rounded-t-md">{filename}</div>}
+  <pre class={`language-${language} relative ${filename ? 'rounded-t-none' : 'rounded-md'}`}>
+    <button 
+      class="copy-button absolute top-2 right-2 p-1.5 bg-gray-800 text-white rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10"
+      aria-label="Копировать код"
+      onclick="copyCode(this)"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+    </button>
+    <code data-language={language} innerHTML={code}></code>
+  </pre>
+</div>
+
+<style>
+  .code-block-container {
+    margin: 1rem 0;
+    position: relative;
+  }
+  
+  .filename {
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  pre {
+    padding: 1rem;
+    overflow-x: auto;
+    background-color: #1f2937;
+    color: #f3f4f6;
+    margin: 0;
+  }
+  
+  .copy-button {
+    cursor: pointer;
+  }
+  
+  .copy-button:hover {
+    background-color: #374151;
+  }
+  
+  .copy-success {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    padding: 6px 12px;
+    background-color: #10b981;
+    color: white;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  
+  .copy-success.show {
+    opacity: 1;
+  }
+</style>

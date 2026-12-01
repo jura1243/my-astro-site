@@ -1,0 +1,25 @@
+---
+// src/pages/index.astro
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../consts';
+
+const title = 'Главная страница';
+const description = 'Добро пожаловать на персональный сайт jura12 посвященный технической тематике. Здесь вы найдете заметки и технические наработки.';
+const canonicalUrl = SITE.CANONICAL_URL;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  ogTitle={title}
+  ogDescription={description}
+  ogType="website"
+  twitterTitle={title}
+  twitterDescription={description}
+>
+  <article class="mb-6 pb-6 border-b border-gray-200 last:border-0">
+    <h1 class="text-2xl font-bold text-gray-800 mb-4">Добро пожаловать на персональный сайт jura12 посвященный технической тематике.</h1>
+    <p class="text-gray-600">Здесь я буду собирать заметки и технические наработки.</p>
+  </article>
+</Layout>

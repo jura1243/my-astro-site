@@ -1,0 +1,63 @@
+---
+// src/pages/news/[slug].astro
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../consts';
+
+export async function getStaticPaths() {
+  const allNews = await getCollection('news');
+  const publishedNews = allNews.filter(news => !news.data.draft);
+
+  return publishedNews.map((news) => ({
+    params: { slug: news.id },
+  }));
+}
+
+// Get all news posts
+const allNews = await getCollection('news');
+const publishedNews = allNews.filter(news => !news.data.draft);
+
+// Find the specific news article by slug
+const news = publishedNews.find(n => n.id === Astro.params.slug);
+
+if (!news) {
+  throw new Error(`News article not found: ${Astro.params.slug}`);
+}
+
+const title = news.data.title;
+const description = news.data.description;
+const canonicalUrl = `${SITE.CANONICAL_URL}/news/${news.id}`;
+
+// Render the content
+const { Content } = await render(news);
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  ogTitle={title}
+  ogDescription={description}
+  ogType="article"
+  twitterTitle={title}
+  twitterDescription={description}
+>
+  <article itemscope itemtype="https://schema.org/BlogPosting" class="mb-8 pb-8">
+    <h1
+      itemprop="headline"
+      class="text-2xl font-bold text-gray-800 mb-4"
+    >
+      {news.data.title}
+    </h1>
+    <div class="text-gray-600 mb-6 [&_a]:text-blue-600 [&_a]:underline [&_a:hover]:text-blue-800" itemprop="articleBody">
+      <Content />
+    </div>
+    <p
+      class="text-gray-500 text-sm italic"
+      itemprop="datePublished"
+      datetime={news.data.pubDate.toISOString()}
+    >
+      {news.data.pubDate.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}
+    </p>
+  </article>
+</Layout>

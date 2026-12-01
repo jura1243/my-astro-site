@@ -1,0 +1,41 @@
+---
+// src/pages/about.astro
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../consts';
+
+const title = 'Обо мне';
+const description = 'Узнайте больше о jura12 - авторе технического блога, его интересах и опыте.';
+const canonicalUrl = `${SITE.CANONICAL_URL}/about`;
+---
+
+<Layout 
+  title={title} 
+  description={description} 
+  canonicalUrl={canonicalUrl}
+  ogTitle={title}
+  ogDescription={description}
+  ogType="profile"
+  twitterTitle={title}
+  twitterDescription={description}
+>
+  <article class="mb-6 pb-6 border-b border-gray-200 last:border-0">
+    <h1 class="text-2xl font-bold text-gray-800 mb-4">Обо мне. Контакты.</h1>
+
+    <p class="text-gray-600 mb-3">Привет! Меня зовут Юрий Крутов, и это мой персональный технический сайт.</p>
+    <p class="text-gray-600 mb-6">Высшее компьютерное образование, бывший программист C++, foxpro, php. Сейчас специализация на Caddy, CachyOS</p>
+
+    <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b border-gray-200 pb-2">Контакты</h2>
+    <p class="text-gray-600">
+      <br>
+        <a href="https://github.com/jura1243" rel="noopener noreferrer" target="_blank" class="text-blue-600 hover:underline">
+          My GitHub        </a>
+      <br>
+	I am on <a href=https://www.reddit.com/user/jura1243/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button target="_blank" class="text-blue-600 hover:underline">the reddit.com</a>
+      <br>
+	I am on <a href=https://discuss.cachyos.org/u/jura12 target="_blank" class="text-blue-600 hover:underline">the discuss.cachyos.org</a>
+      <br>
+      (телеграмм: <a href="https://t.me/jura1243" class="text-blue-600 hover:underline">https://t.me/jura1243</a>)<br>
+      почта: jurawww [at] yandex [dot] ru
+    </p>
+  </article>
+</Layout>
