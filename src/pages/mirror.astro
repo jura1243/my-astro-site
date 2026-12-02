@@ -1,0 +1,62 @@
+---
+// src/pages/mirror.astro
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../consts';
+
+const title = 'Зеркало CachyOS';
+const description = 'Зеркало CachyOS mirror.jura12.ru: репозитории и ISO-образы российского зеркала дистрибутива CachyOS, входящего в официальный список зеркал.';
+const canonicalUrl = `${SITE.CANONICAL_URL}/mirror`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  ogTitle={title}
+  ogDescription={description}
+  ogType="website"
+  twitterTitle={title}
+  twitterDescription={description}
+>
+  <article class="mb-6 pb-6 border-b border-gray-200 last:border-0">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Зеркало CachyOS</h1>
+    <p class="text-gray-600 mb-3">
+      <a href="https://mirror.jura12.ru" rel="noopener noreferrer" target="_blank" class="text-blue-600 hover:underline">mirror.jura12.ru</a>
+      — зеркало линукс-дистрибутива
+      <a href="https://cachyos.org" rel="noopener noreferrer" target="_blank" class="text-blue-600 hover:underline">CachyOS</a>.
+      25 февраля 2026 года сайт был добавлен в официальный список зеркал CachyOS как российское зеркало (tier-2).
+      Зеркало работает на веб-сервере Caddy.
+    </p>
+    <p class="text-gray-600 mb-6">
+      Обновить список зеркал на своей системе можно командой <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">cachyos-rate-mirrors</code>.
+      Подробности — в новости
+      <a href="/news/mirror-news" class="text-blue-600 hover:underline">Зеркало и ссылки для скачивания cachyos</a>.
+    </p>
+    <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b border-gray-200 pb-2">Содержимое зеркала</h2>
+    <ul class="list-disc pl-5 space-y-2 mb-6">
+      <li>
+        <a href="https://mirror.jura12.ru/repo" rel="noopener noreferrer" target="_blank" class="text-blue-600 hover:underline">
+          Репозитории пакетов
+        </a>
+      </li>
+      <li>
+        <a href="https://mirror.jura12.ru/ISO/desktop/" rel="noopener noreferrer" target="_blank" class="text-blue-600 hover:underline">
+          Установочные ISO-образы
+        </a>
+      </li>
+    </ul>
+    <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b border-gray-200 pb-2">Официальные ресурсы CachyOS</h2>
+    <ul class="list-disc pl-5 space-y-2">
+      <li>
+        <a href="https://github.com/CachyOS/CachyOS-PKGBUILDS/blob/master/cachyos-mirrorlist/cachyos-mirrorlist" rel="noopener noreferrer" target="_blank" class="text-blue-600 hover:underline">
+          Список доступных зеркал
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/CachyOS/statuspage" rel="noopener noreferrer" target="_blank" class="text-blue-600 hover:underline">
+          Статус доступности зеркал
+        </a>
+      </li>
+    </ul>
+  </article>
+</Layout>

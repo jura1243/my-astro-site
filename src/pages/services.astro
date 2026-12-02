@@ -1,0 +1,49 @@
+---
+// src/pages/services.astro
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../consts';
+
+const title = 'Услуги';
+const description = 'Услуги jura12: администрирование серверов, поддержка и сопровождение сайтов, настройка веб-сервера Caddy, установка Linux на компьютер.';
+const canonicalUrl = `${SITE.CANONICAL_URL}/services`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  ogTitle={title}
+  ogDescription={description}
+  ogType="website"
+  twitterTitle={title}
+  twitterDescription={description}
+>
+  <article class="mb-6 pb-6 border-b border-gray-200 last:border-0">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Услуги</h1>
+    <p class="text-gray-600 mb-6">
+      Занимаюсь администрированием серверов и сопровождением сайтов. Примеры моих работ и рекомендации клиентов — на странице
+      <a href="/reviews" class="text-blue-600 hover:underline">Отзывы</a>.
+    </p>
+    <ul class="list-disc pl-5 space-y-2 text-gray-600 mb-6">
+      <li>Администрирование серверов: настройка, диагностика и устранение сбоев, стабилизация работы.</li>
+      <li>Сопровождение сайтов: долгосрочная поддержка, обеспечение стабильной работы, решение возникающих проблем.</li>
+      <li>Настройка веб-сервера Caddy: конфигурация, HTTPS, security-заголовки.</li>
+      <li>Установка Linux на ваш компьютер, помощь с вопросами по Linux.</li>
+    </ul>
+    <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b border-gray-200 pb-2">Установка Linux</h2>
+    <p class="text-gray-600 mb-3">Установлю линукс на ваш компьютер. Помогу с вопросами по линуксу.</p>
+    <p class="text-gray-600 mb-3">Краткая характеристика использования линукс:</p>
+    <ul class="list-disc pl-5 space-y-2 text-gray-600 mb-6">
+      <li>Ubuntu desktop — универсальная система.</li>
+      <li>Linux Mint — для удобства.</li>
+      <li>CachyOS — для игр.</li>
+      <li>Simply Linux — российская, для дома.</li>
+      <li>Альт Рабочая станция (К) — российская, для работы.</li>
+    </ul>
+    <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b border-gray-200 pb-2">Связаться со мной</h2>
+    <p class="text-gray-600">
+      почта: jurawww [at] yandex [dot] ru<br>
+      мессенджер MAX: <a href="https://max.ru/u/f9LHodD0cOLfxgIz0Tqr90r3yV44XreqFsQSYtznXS29bTPeTmA1LhtKJH8" rel="noopener noreferrer" target="_blank" class="text-blue-600 hover:underline">Я пользуюсь мессенджером MAX. Присоединяйся!</a>
+    </p>
+  </article>
+</Layout>
